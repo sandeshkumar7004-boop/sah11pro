@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sah11 Pro Global</title>
+    <style>
+        :root { --primary: #d71921; --dark: #0f172a; --green: #22c55e; --gold: #fbbf24; }
+        body { font-family: sans-serif; background: #f1f5f9; margin: 0; padding-bottom: 100px; }
+        header { background: var(--primary); color: white; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; }
+        .shayari { background: #000; color: var(--gold); padding: 12px; text-align: center; font-style: italic; font-size: 14px; border-bottom: 4px solid var(--gold); }
+        #auth-overlay { position: fixed; inset: 0; background: var(--dark); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-card { background: white; padding: 30px; border-radius: 24px; width: 100%; max-width: 400px; text-align: center; }
+        input { width: 100%; padding: 14px; margin: 10px 0; border: 2px solid #e2e8f0; border-radius: 12px; box-sizing: border-box; }
+        .btn-prime { background: var(--primary); color: white; border: none; width: 100%; padding: 16px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+        .footer { position: fixed; bottom: 0; width: 100%; background: white; padding: 15px; display: flex; gap: 12px; box-shadow: 0 -10px 25px rgba(0,0,0,0.1); box-sizing: border-box; }
+        .btn-wa { background: #25D366; color: white; flex: 1; padding: 15px; border-radius: 12px; text-decoration: none; text-align: center; font-weight: bold; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <h2 style="color: var(--primary);">Sah11 Pro Global</h2>
+            <p>लॉगिन और KYC भरें</p>
+            <input type="number" id="mobile" placeholder="मोबाइल नंबर">
+            <input type="text" id="pan" placeholder="PAN कार्ड नंबर">
+            <button class="btn-prime" onclick="start()">सिस्टम शुरू करें</button>
+        </div>
+    </div>
+    <div id="main-app" class="hidden">
+        <header>Sah11 Pro Original</header>
+        <div class="shayari">"मैदान फतह होगा Sah11 के शूरवीरों से!"</div>
+        <div style="padding: 20px; text-align: center;">
+            <p><strong>₹1 लाख प्राइज पूल</strong></p>
+            <p>मैच शुरू होने वाला है...</p>
+        </div>
+        <div class="footer">
+            <a href="https://wa.me/917004755242?text=AddBalance" class="btn-wa">पैसे जोड़ें (WhatsApp)</a>
+        </div>
+    </div>
+    <script>
+        function start() {
+            const m = document.getElementById('mobile').value;
+            if(m.length < 10) return alert("सही मोबाइल नंबर डालें!");
+            document.getElementById('auth-overlay').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
